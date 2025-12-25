@@ -62,6 +62,10 @@ const querySchema = new mongoose.Schema({
   queryType: {
     type: String,
     trim: true
+  },
+  howDidYouHearAboutUs: {
+    type: String,
+    trim: true
   }
 }, {
   timestamps: true

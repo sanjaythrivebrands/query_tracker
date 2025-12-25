@@ -17,6 +17,7 @@ const formatQueryForExport = (query) => {
     'Company Name': query.companyName || '',
     'Location': query.location || '',
     'Customer Query': query.customerQuery,
+    'How did you hear about us?': query.howDidYouHearAboutUs || '',
     'Agent Remark': query.agentRemark || '',
     'Query Received Date': query.queryReceivedDate ? new Date(query.queryReceivedDate).toLocaleDateString() : '',
     'Agent Calling Date': query.agentCallingDate ? new Date(query.agentCallingDate).toLocaleDateString() : '',
@@ -216,6 +217,7 @@ router.get('/:type/pdf', auth, async (req, res) => {
       doc.text(`Company: ${query.companyName || 'N/A'}`);
       doc.text(`Location: ${query.location || 'N/A'}`);
       doc.text(`Query: ${query.customerQuery}`);
+      doc.text(`How did you hear about us?: ${query.howDidYouHearAboutUs || 'N/A'}`);
       doc.text(`Status: ${query.status}`);
       doc.text(`Received Date: ${query.queryReceivedDate ? new Date(query.queryReceivedDate).toLocaleDateString() : 'N/A'}`);
       doc.moveDown();

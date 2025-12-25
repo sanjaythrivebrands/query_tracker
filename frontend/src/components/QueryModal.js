@@ -17,7 +17,8 @@ const QueryModal = ({ query, users, onClose }) => {
     agentCallingDate: '',
     status: 'Open',
     assignedTo: '',
-    queryType: ''
+    queryType: '',
+    howDidYouHearAboutUs: ''
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -37,7 +38,8 @@ const QueryModal = ({ query, users, onClose }) => {
         agentCallingDate: query.agentCallingDate ? new Date(query.agentCallingDate).toISOString().split('T')[0] : '',
         status: query.status || 'Open',
         assignedTo: query.assignedTo?._id || '',
-        queryType: query.queryType || ''
+        queryType: query.queryType || '',
+        howDidYouHearAboutUs: query.howDidYouHearAboutUs || ''
       });
     }
   }, [query]);
@@ -86,7 +88,7 @@ const QueryModal = ({ query, users, onClose }) => {
           <div className="grid grid-cols-4 gap-3">
             {/* Row 1 */}
             <div className="col-span-1">
-              <label className="block text-gray-700 text-xs mb-1 font-medium">Platform *</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Platform *</label>
               <select
                 value={formData.platform}
                 onChange={(e) => setFormData({ ...formData, platform: e.target.value })}
@@ -101,7 +103,7 @@ const QueryModal = ({ query, users, onClose }) => {
             </div>
 
             <div className="col-span-1">
-              <label className="block text-white text-xs mb-1 font-medium">Status *</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Status *</label>
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
@@ -115,19 +117,19 @@ const QueryModal = ({ query, users, onClose }) => {
             </div>
 
             <div className="col-span-1">
-              <label className="block text-white text-xs mb-1 font-medium">Query Type</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Query Type</label>
               <input
                 type="text"
                 value={formData.queryType}
                 onChange={(e) => setFormData({ ...formData, queryType: e.target.value })}
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="Type"
               />
             </div>
 
             {isAdmin() && (
               <div className="col-span-1">
-                <label className="block text-white text-xs mb-1 font-medium">Assign To</label>
+                <label className="block text-gray-900 text-xs mb-1 font-medium">Assign To</label>
                 <select
                   value={formData.assignedTo}
                   onChange={(e) => setFormData({ ...formData, assignedTo: e.target.value })}
@@ -147,36 +149,36 @@ const QueryModal = ({ query, users, onClose }) => {
           {/* Row 2 */}
           <div className="grid grid-cols-4 gap-3 mt-3">
             <div className="col-span-2">
-              <label className="block text-white text-xs mb-1 font-medium">Customer Name *</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Customer Name *</label>
               <input
                 type="text"
                 value={formData.customerName}
                 onChange={(e) => setFormData({ ...formData, customerName: e.target.value })}
                 required
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="Full Name"
               />
             </div>
 
             <div className="col-span-1">
-              <label className="block text-white text-xs mb-1 font-medium">Customer Mobile *</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Customer Mobile *</label>
               <input
                 type="text"
                 value={formData.customerMobile}
                 onChange={(e) => setFormData({ ...formData, customerMobile: e.target.value })}
                 required
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="Mobile"
               />
             </div>
 
             <div className="col-span-1">
-              <label className="block text-white text-xs mb-1 font-medium">Customer Email</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Customer Email</label>
               <input
                 type="email"
                 value={formData.customerEmail}
                 onChange={(e) => setFormData({ ...formData, customerEmail: e.target.value })}
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="Email"
               />
             </div>
@@ -185,23 +187,23 @@ const QueryModal = ({ query, users, onClose }) => {
           {/* Row 3 */}
           <div className="grid grid-cols-4 gap-3 mt-3">
             <div className="col-span-2">
-              <label className="block text-white text-xs mb-1 font-medium">Company Name</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Company Name</label>
               <input
                 type="text"
                 value={formData.companyName}
                 onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="Company"
               />
             </div>
 
             <div className="col-span-2">
-              <label className="block text-white text-xs mb-1 font-medium">Location</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Location</label>
               <input
                 type="text"
                 value={formData.location}
                 onChange={(e) => setFormData({ ...formData, location: e.target.value })}
-                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all"
+                className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
                 placeholder="City, Country"
               />
             </div>
@@ -210,7 +212,7 @@ const QueryModal = ({ query, users, onClose }) => {
           {/* Row 4 */}
           <div className="grid grid-cols-2 gap-3 mt-3">
             <div>
-              <label className="block text-white text-xs mb-1 font-medium">Query Received Date *</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Query Received Date *</label>
               <input
                 type="date"
                 value={formData.queryReceivedDate}
@@ -221,7 +223,7 @@ const QueryModal = ({ query, users, onClose }) => {
             </div>
 
             <div>
-              <label className="block text-white text-xs mb-1 font-medium">Agent Calling Date</label>
+              <label className="block text-gray-900 text-xs mb-1 font-medium">Agent Calling Date</label>
               <input
                 type="date"
                 value={formData.agentCallingDate}
@@ -233,26 +235,38 @@ const QueryModal = ({ query, users, onClose }) => {
 
           {/* Row 5 */}
           <div className="mt-3">
-            <label className="block text-white text-xs mb-1 font-medium">Customer Query *</label>
+            <label className="block text-gray-700 text-xs mb-1 font-medium">Customer Query *</label>
             <textarea
               value={formData.customerQuery}
               onChange={(e) => setFormData({ ...formData, customerQuery: e.target.value })}
               required
               rows="2"
-              className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all resize-none"
+              className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all resize-none"
               placeholder="Enter customer query details..."
             />
           </div>
 
           {/* Row 6 */}
           <div className="mt-3">
-            <label className="block text-white text-xs mb-1 font-medium">Agent Remark</label>
+            <label className="block text-gray-700 text-xs mb-1 font-medium">Agent Remark</label>
             <textarea
               value={formData.agentRemark}
               onChange={(e) => setFormData({ ...formData, agentRemark: e.target.value })}
               rows="2"
-              className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-gold focus:border-transparent transition-all resize-none"
+              className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all resize-none"
               placeholder="Add agent remarks or notes..."
+            />
+          </div>
+
+          {/* Row 7 - How did you hear about us */}
+          <div className="mt-3">
+            <label className="block text-gray-700 text-xs mb-1 font-medium">How did you hear about us?</label>
+            <input
+              type="text"
+              value={formData.howDidYouHearAboutUs}
+              onChange={(e) => setFormData({ ...formData, howDidYouHearAboutUs: e.target.value })}
+              className="w-full border border-gray-200 bg-white/50 p-2 rounded-lg text-gray-800 text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary-blue focus:border-transparent transition-all"
+              placeholder="e.g., Google Search, Social Media, Referral, etc."
             />
           </div>
 

@@ -191,6 +191,7 @@ const QueriesList = () => {
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Company</th>
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Location</th>
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Query</th>
+                    <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">How did you hear about us?</th>
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Status</th>
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Received Date</th>
                     <th className="text-left p-4 text-gray-600 text-xs font-semibold uppercase tracking-wide">Actions</th>
@@ -206,6 +207,7 @@ const QueriesList = () => {
                       <td className="p-4 text-gray-600">{query.companyName || 'N/A'}</td>
                       <td className="p-4 text-gray-600">{query.location || 'N/A'}</td>
                       <td className="p-4 text-gray-600 max-w-xs truncate">{query.customerQuery}</td>
+                      <td className="p-4 text-gray-600 max-w-xs truncate">{query.howDidYouHearAboutUs || 'N/A'}</td>
                       <td className="p-4">
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${
                       query.status === 'Open' ? 'bg-blue-100 text-blue-700' :
